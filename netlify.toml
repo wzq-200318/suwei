@@ -1,0 +1,6 @@
+# Netlify 部署配置（直接拖拽整个项目目录即可，无需构建）
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Content-Type-Options = "nosniff"
+    X-Frame-Options = "SAMEORIGIN"
