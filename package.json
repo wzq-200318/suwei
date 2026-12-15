@@ -1,0 +1,41 @@
+{
+  "name": "suwei-jiangsu",
+  "version": "1.0.0",
+  "description": "苏味 · 江苏本土点菜菜谱（H5 移动端 + Windows 桌面版）",
+  "main": "main.js",
+  "author": "苏味",
+  "license": "MIT",
+  "scripts": {
+    "start": "electron .",
+    "dist": "electron-builder --win",
+    "dist:portable": "electron-builder --win portable"
+  },
+  "devDependencies": {
+    "electron": "^31.3.1",
+    "electron-builder": "^24.13.3"
+  },
+  "build": {
+    "appId": "com.suwei.jiangsu",
+    "productName": "苏味江苏菜谱",
+    "directories": {
+      "output": "dist"
+    },
+    "files": [
+      "main.js",
+      "index.html",
+      "css/**/*",
+      "js/**/*"
+    ],
+    "win": {
+      "target": [
+        "nsis",
+        "portable"
+      ]
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "shortcutName": "苏味江苏菜谱"
+    }
+  }
+}
