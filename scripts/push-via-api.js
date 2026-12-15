@@ -10,7 +10,7 @@ const REPO = 'suwei';
 const ROOT = path.join(__dirname, '..');
 const H = { 'Authorization': 'Bearer ' + TOKEN, 'User-Agent': 'suwei', 'Accept': 'application/vnd.github+json' };
 
-const EXCLUDE = [/^\.git($|\/)/, /node_modules/, /^dist($|\/)/, /^release($|\/)/, /\.zip$/, /^assets[\\/]img($|\/)/, /^\.github($|\/)/];
+const EXCLUDE = [/^\.git($|\/)/, /node_modules/, /^dist($|\/)/, /^release($|\/)/, /\.zip$/, /^\.github($|\/)/];
 
 function walk(dir) {
   let out = [];
