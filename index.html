@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, maximum-scale=1.0, user-scalable=no">
+<meta name="theme-color" content="#f6f0e6">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="苏味">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" href="assets/icons/icon-64.png">
+<link rel="apple-touch-icon" href="assets/icons/icon-180.png">
+<title>苏味 · 江苏本土点菜菜谱</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div id="app" class="app">
+
+  <!-- ============ 顶部栏 ============ -->
+  <header class="topbar" id="topbar">
+    <button class="icon-btn" id="btn-back" aria-label="返回" hidden>
+      <svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </button>
+    <div class="topbar-title" id="topbar-title">
+      <span class="brand-mark">苏味</span>
+      <span class="brand-sub">江苏本土 · 点菜与备菜</span>
+    </div>
+    <div class="topbar-actions">
+      <button class="icon-btn" id="btn-search" aria-label="搜索">
+        <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="M20 20l-3.5-3.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+      </button>
+      <button class="icon-btn" id="btn-fav" aria-label="收藏">
+        <svg viewBox="0 0 24 24" class="heart"><path d="M12 20.5C7 16.5 3 13.2 3 9.3 3 6.4 5.2 4 8 4c1.7 0 3.2.9 4 2.3C12.8 4.9 14.3 4 16 4c2.8 0 5 2.4 5 5.3 0 3.9-4 7.2-9 11.2z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <main class="views">
+
+    <!-- ============ 首页 ============ -->
+    <section class="view view-home active" id="view-home">
+
+      <div class="hero">
+        <div class="hero-text">
+          <h1 class="hero-title">今天，想吃哪一口<br>江苏味道？</h1>
+          <p class="hero-desc">按烹饪技法逛菜 · 照着步骤备菜</p>
+        </div>
+
+        <!-- 转盘导航 -->
+        <div class="wheel-wrap" id="wheel-wrap">
+          <div class="wheel-indicator"></div>
+          <div class="wheel-center" id="wheel-center">
+            <span class="wheel-center-icon" id="wheel-center-icon">🍜</span>
+            <span class="wheel-center-name" id="wheel-center-name">炒菜</span>
+            <span class="wheel-center-count" id="wheel-center-count">0 道</span>
+          </div>
+          <svg class="wheel-svg" id="wheel-svg" viewBox="0 0 400 400" aria-label="烹饪技法转盘"></svg>
+        </div>
+
+        <div class="wheel-actions">
+          <button class="btn btn-primary" id="btn-enter">进入 <span id="btn-enter-label">炒菜</span></button>
+          <button class="btn btn-ghost" id="btn-random">🎲 帮我挑一道</button>
+        </div>
+      </div>
+
+      <!-- 二级筛选 -->
+      <div class="filter-section">
+        <button class="filter-toggle" id="btn-filter-toggle">
+          <span>按口味 / 地域 / 食材 / 时长筛选</span>
+          <svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+        <div class="filter-body" id="filter-body">
+          <div class="filter-row" data-filter="taste">
+            <span class="filter-label">口味</span>
+            <div class="chips" id="chips-taste"></div>
+          </div>
+          <div class="filter-row" data-filter="region">
+            <span class="filter-label">地域</span>
+            <div class="chips" id="chips-region"></div>
+          </div>
+          <div class="filter-row" data-filter="ingredient">
+            <span class="filter-label">食材</span>
+            <div class="chips" id="chips-ingredient"></div>
+          </div>
+          <div class="filter-row" data-filter="time">
+            <span class="filter-label">时长</span>
+            <div class="chips" id="chips-time"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 叠卡推荐 -->
+      <div class="section">
+        <div class="section-head">
+          <h2>人气推荐</h2>
+          <span class="section-hint">← 左滑收藏 · 右滑点菜 →</span>
+        </div>
+        <div class="deck" id="deck"></div>
+        <div class="deck-hint" id="deck-hint">上下无感，左右滑操作</div>
+      </div>
+
+      <div class="section">
+        <div class="section-head">
+          <h2>本帮风味</h2>
+          <a class="section-more" id="link-all">全部菜品 →</a>
+        </div>
+        <div class="mosaic" id="mosaic-home"></div>
+      </div>
+
+      <div class="footer-note">
+        <p>淮扬 · 金陵 · 苏锡 · 徐海 · 家常小吃</p>
+        <p>只做江苏本土，不堆大而全</p>
+      </div>
+    </section>
+
+    <!-- ============ 分类列表页 ============ -->
+    <section class="view view-category" id="view-category">
+      <div class="cat-head">
+        <div>
+          <span class="cat-kicker" id="cat-kicker">烹饪技法</span>
+          <h2 class="cat-title" id="cat-title">炒菜</h2>
+          <p class="cat-count" id="cat-count">共 0 道</p>
+        </div>
+        <button class="btn btn-sm btn-ghost" id="btn-random-cat">🎲 随便来一道</button>
+      </div>
+      <div class="cat-filterbar">
+        <div class="chips chips-scroll" id="chips-cat"></div>
+      </div>
+      <div class="mosaic mosaic-cat" id="mosaic-cat"></div>
+      <div class="empty" id="empty-cat" hidden>
+        <div class="empty-icon">🍽️</div>
+        <p>这个筛选下暂时没有菜</p>
+      </div>
+    </section>
+
+    <!-- ============ 菜品详情页 ============ -->
+    <section class="view view-detail" id="view-detail"></section>
+
+    <!-- ============ 收藏页 ============ -->
+    <section class="view view-fav" id="view-fav">
+      <div class="cat-head">
+        <div>
+          <span class="cat-kicker">我的收藏</span>
+          <h2 class="cat-title">收藏夹</h2>
+          <p class="cat-count" id="fav-count">共 0 道</p>
+        </div>
+      </div>
+      <div class="mosaic mosaic-cat" id="mosaic-fav"></div>
+      <div class="empty" id="empty-fav" hidden>
+        <div class="empty-icon">🤍</div>
+        <p>还没有收藏，看到喜欢的菜左滑或点心心收藏吧</p>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ============ 悬浮点菜清单按钮 ============ -->
+  <button class="fab-cart" id="btn-cart" aria-label="点菜清单">
+    <svg viewBox="0 0 24 24"><path d="M3 4h2l2.2 11.2A2 2 0 0 0 9.2 17h9.1a2 2 0 0 0 2-1.7L22 8H6" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/><circle cx="10" cy="21" r="1.4" fill="currentColor"/><circle cx="18" cy="21" r="1.4" fill="currentColor"/></svg>
+    <span class="fab-badge" id="cart-badge">0</span>
+  </button>
+
+  <!-- ============ 搜索浮层 ============ -->
+  <div class="overlay" id="overlay-search">
+    <div class="search-panel">
+      <div class="search-bar">
+        <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="M20 20l-3.5-3.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        <input type="search" id="search-input" placeholder="搜菜名、食材、地域… 如「狮子头 / 虾 / 南京」" autocomplete="off">
+        <button class="icon-btn" id="btn-search-close">×</button>
+      </div>
+      <div class="search-hint" id="search-hint">试试：狮子头 · 盐水鸭 · 鳝 · 豆腐 · 扬州</div>
+      <div class="search-results" id="search-results"></div>
+    </div>
+  </div>
+
+  <!-- ============ 点菜清单抽屉 ============ -->
+  <div class="overlay overlay-cart" id="overlay-cart">
+    <div class="cart-panel" id="cart-panel">
+      <div class="cart-head">
+        <h2>点菜清单 <span class="cart-count" id="cart-count">0 道</span></h2>
+        <button class="icon-btn" id="btn-cart-close">×</button>
+      </div>
+      <div class="cart-body" id="cart-body"></div>
+      <div class="empty" id="empty-cart" hidden>
+        <div class="empty-icon">🧾</div>
+        <p>清单还是空的，去挑几道心仪的江苏菜吧</p>
+      </div>
+      <div class="cart-foot">
+        <button class="btn btn-danger" id="btn-cart-clear">清空清单</button>
+        <div class="cart-total">共 <b id="cart-total">0</b> 道</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============ 随机菜品弹窗 ============ -->
+  <div class="overlay overlay-dialog" id="overlay-dialog">
+    <div class="dialog" id="dialog"></div>
+  </div>
+
+  <!-- ============ 轻提示 ============ -->
+  <div class="toast" id="toast"></div>
+</div>
+
+<!-- 数据文件（按流派/类别分文件，全部 push 进 window.DISH_DATA） -->
+<script src="js/data/seed.js"></script>
+<script src="js/data/huaiyang.js"></script>
+<script src="js/data/jinling.js"></script>
+<script src="js/data/suxi.js"></script>
+<script src="js/data/xuhai.js"></script>
+<script src="js/data/xiaochi.js"></script>
+<script src="js/data/images.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
