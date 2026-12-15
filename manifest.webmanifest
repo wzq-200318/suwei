@@ -1,0 +1,17 @@
+{
+  "name": "苏味 · 江苏本土点菜菜谱",
+  "short_name": "苏味",
+  "description": "主打江苏本土菜品的点菜 + 菜谱工具，按烹饪技法逛菜、照着步骤备菜。",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#f6f0e6",
+  "theme_color": "#c8703f",
+  "lang": "zh-CN",
+  "icons": [
+    { "src": "assets/icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "assets/icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "assets/icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
